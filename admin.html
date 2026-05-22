@@ -1,0 +1,367 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tenvora Agent - لوحة التحكم الإدارية</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        /* Include same styling from index.html for consistency */
+        @import url('https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700;900&display=swap');
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary-bg: #0a0e27;
+            --secondary-bg: #141938;
+            --accent-purple: #7c3aed;
+            --accent-blue: #3b82f6;
+            --accent-cyan: #06b6d4;
+            --text-primary: #f8fafc;
+            --text-secondary: #cbd5e1;
+            --glass-bg: rgba(15, 23, 42, 0.7);
+            --glass-border: rgba(148, 163, 184, 0.1);
+            --success: #10b981;
+            --warning: #f59e0b;
+            --error: #ef4444;
+        }
+
+        body {
+            font-family: 'Cairo', sans-serif;
+            background: var(--primary-bg);
+            color: var(--text-primary);
+            padding: 20px;
+        }
+
+        .glass {
+            background: var(--glass-bg);
+            backdrop-filter: blur(20px);
+            border: 1px solid var(--glass-border);
+            border-radius: 20px;
+            box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.37);
+        }
+
+        .admin-header {
+            padding: 30px;
+            margin-bottom: 30px;
+            text-align: center;
+        }
+
+        .admin-header h1 {
+            font-size: 36px;
+            margin-bottom: 10px;
+            background: linear-gradient(135deg, var(--accent-purple), var(--accent-cyan));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+            margin-bottom: 30px;
+        }
+
+        .stat-card {
+            padding: 25px;
+            text-align: center;
+        }
+
+        .stat-card h3 {
+            font-size: 14px;
+            color: var(--text-secondary);
+            margin-bottom: 10px;
+        }
+
+        .stat-card .number {
+            font-size: 36px;
+            font-weight: 900;
+            background: linear-gradient(135deg, var(--accent-purple), var(--accent-blue));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .pending-payments {
+            padding: 30px;
+            margin-bottom: 30px;
+        }
+
+        .pending-payments h2 {
+            margin-bottom: 20px;
+            font-size: 24px;
+        }
+
+        .payment-item {
+            padding: 20px;
+            margin-bottom: 15px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border: 1px solid var(--glass-border);
+            border-radius: 15px;
+        }
+
+        .payment-info {
+            flex: 1;
+        }
+
+        .payment-actions {
+            display: flex;
+            gap: 10px;
+        }
+
+        .btn {
+            padding: 10px 25px;
+            border-radius: 10px;
+            border: none;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .btn-approve {
+            background: var(--success);
+            color: white;
+        }
+
+        .btn-reject {
+            background: var(--error);
+            color: white;
+        }
+
+        .btn-view {
+            background: var(--accent-blue);
+            color: white;
+        }
+
+        .btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+        }
+
+        .users-table {
+            padding: 30px;
+            overflow-x: auto;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        th, td {
+            padding: 15px;
+            text-align: right;
+            border-bottom: 1px solid var(--glass-border);
+        }
+
+        th {
+            background: rgba(124, 58, 237, 0.2);
+            font-weight: 700;
+        }
+
+        tr:hover {
+            background: rgba(255, 255, 255, 0.05);
+        }
+
+        .status-badge {
+            padding: 5px 15px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: 600;
+        }
+
+        .status-active {
+            background: rgba(16, 185, 129, 0.2);
+            color: var(--success);
+        }
+
+        .status-pending {
+            background: rgba(245, 158, 11, 0.2);
+            color: var(--warning);
+        }
+    </style>
+</head>
+<body>
+    <div class="admin-header glass">
+        <h1>🛡️ لوحة التحكم الإدارية</h1>
+        <p style="color: var(--text-secondary);">إدارة كاملة لمنصة Tenvora Agent</p>
+    </div>
+
+    <!-- Statistics -->
+    <div class="stats-grid">
+        <div class="stat-card glass">
+            <h3>إجمالي المستخدمين</h3>
+            <div class="number" id="totalUsers">0</div>
+        </div>
+        <div class="stat-card glass">
+            <h3>اشتراكات نشطة</h3>
+            <div class="number" id="activeSubscriptions">0</div>
+        </div>
+        <div class="stat-card glass">
+            <h3>طلبات معلقة</h3>
+            <div class="number" id="pendingRequests">0</div>
+        </div>
+        <div class="stat-card glass">
+            <h3>الإيرادات الشهرية</h3>
+            <div class="number" id="monthlyRevenue">0</div>
+        </div>
+    </div>
+
+    <!-- Pending Payments -->
+    <div class="pending-payments glass">
+        <h2>⏳ طلبات الدفع المعلقة</h2>
+        <div id="pendingPaymentsList">
+            <!-- Payments will be loaded here -->
+        </div>
+    </div>
+
+    <!-- Users Table -->
+    <div class="users-table glass">
+        <h2 style="margin-bottom: 20px;">👥 جميع المستخدمين</h2>
+        <table>
+            <thead>
+                <tr>
+                    <th>الاسم</th>
+                    <th>البريد الإلكتروني</th>
+                    <th>الباقة</th>
+                    <th>الحالة</th>
+                    <th>تاريخ التسجيل</th>
+                    <th>الإجراءات</th>
+                </tr>
+            </thead>
+            <tbody id="usersTableBody">
+                <!-- Users will be loaded here -->
+            </tbody>
+        </table>
+    </div>
+
+    <script>
+        // Load admin data
+        function loadAdminData() {
+            // In production, fetch from database
+            const users = JSON.parse(localStorage.getItem('allUsers') || '[]');
+            
+            // Update stats
+            document.getElementById('totalUsers').textContent = users.length;
+            document.getElementById('activeSubscriptions').textContent = users.filter(u => u.status === 'active').length;
+            document.getElementById('pendingRequests').textContent = users.filter(u => u.status === 'pending').length;
+            
+            // Calculate revenue
+            const revenue = users.reduce((sum, user) => {
+                const prices = { starter: 0, professional: 299, enterprise: 799 };
+                return sum + (user.status === 'active' ? prices[user.plan] : 0);
+            }, 0);
+            document.getElementById('monthlyRevenue').textContent = revenue.toLocaleString() + ' جنيه';
+            
+            // Load pending payments
+            loadPendingPayments(users);
+            
+            // Load users table
+            loadUsersTable(users);
+        }
+
+        function loadPendingPayments(users) {
+            const pending = users.filter(u => u.status === 'pending' && u.paymentReceipt);
+            const container = document.getElementById('pendingPaymentsList');
+            
+            if (pending.length === 0) {
+                container.innerHTML = '<p style="color: var(--text-secondary); text-align: center; padding: 20px;">لا توجد طلبات معلقة</p>';
+                return;
+            }
+            
+            container.innerHTML = pending.map(user => `
+                <div class="payment-item">
+                    <div class="payment-info">
+                        <h4>${user.name}</h4>
+                        <p style="color: var(--text-secondary); font-size: 14px;">${user.email} • ${getPlanName(user.plan)}</p>
+                        <p style="font-size: 12px; color: var(--text-secondary);">تاريخ التسجيل: ${new Date(user.createdAt).toLocaleDateString('ar-EG')}</p>
+                    </div>
+                    <div class="payment-actions">
+                        <button class="btn btn-view" onclick="viewReceipt('${user.email}')">
+                            <i class="fas fa-eye"></i> عرض الإيصال
+                        </button>
+                        <button class="btn btn-approve" onclick="approvePayment('${user.email}')">
+                            <i class="fas fa-check"></i> قبول
+                        </button>
+                        <button class="btn btn-reject" onclick="rejectPayment('${user.email}')">
+                            <i class="fas fa-times"></i> رفض
+                        </button>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        function loadUsersTable(users) {
+            const tbody = document.getElementById('usersTableBody');
+            tbody.innerHTML = users.map(user => `
+                <tr>
+                    <td>${user.name}</td>
+                    <td>${user.email}</td>
+                    <td>${getPlanName(user.plan)}</td>
+                    <td><span class="status-badge status-${user.status}">${user.status === 'active' ? 'نشط' : 'معلق'}</span></td>
+                    <td>${new Date(user.createdAt).toLocaleDateString('ar-EG')}</td>
+                    <td>
+                        <button class="btn btn-view" onclick="editUser('${user.email}')">
+                            <i class="fas fa-edit"></i>
+                        </button>
+                    </td>
+                </tr>
+            `).join('');
+        }
+
+        function getPlanName(plan) {
+            const names = {
+                starter: 'المجانية',
+                professional: 'الاحترافية',
+                enterprise: 'الأعمال'
+            };
+            return names[plan];
+        }
+
+        function viewReceipt(email) {
+            const users = JSON.parse(localStorage.getItem('allUsers') || '[]');
+            const user = users.find(u => u.email === email);
+            if (user && user.paymentReceipt) {
+                window.open(user.paymentReceipt, '_blank');
+            }
+        }
+
+        function approvePayment(email) {
+            if (confirm('هل أنت متأكد من الموافقة على هذا الدفع؟')) {
+                const users = JSON.parse(localStorage.getItem('allUsers') || '[]');
+                const user = users.find(u => u.email === email);
+                if (user) {
+                    user.status = 'active';
+                    localStorage.setItem('allUsers', JSON.stringify(users));
+                    alert('تم قبول الدفع بنجاح!');
+                    loadAdminData();
+                }
+            }
+        }
+
+        function rejectPayment(email) {
+            if (confirm('هل أنت متأكد من رفض هذا الدفع؟')) {
+                const users = JSON.parse(localStorage.getItem('allUsers') || '[]');
+                const index = users.findIndex(u => u.email === email);
+                if (index !== -1) {
+                    users.splice(index, 1);
+                    localStorage.setItem('allUsers', JSON.stringify(users));
+                    alert('تم رفض الدفع');
+                    loadAdminData();
+                }
+            }
+        }
+
+        // Initialize
+        loadAdminData();
+        
+        // Refresh every 30 seconds
+        setInterval(loadAdminData, 30000);
+    </script>
+</body>
+</html>

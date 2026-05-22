@@ -1,0 +1,2366 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tenvora Agent - منصة التسويق الذكي</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap');
+        @import url('https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700;900&display=swap');
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary-bg: #0a0e27;
+            --secondary-bg: #141938;
+            --accent-purple: #7c3aed;
+            --accent-blue: #3b82f6;
+            --accent-cyan: #06b6d4;
+            --accent-pink: #ec4899;
+            --text-primary: #f8fafc;
+            --text-secondary: #cbd5e1;
+            --glass-bg: rgba(15, 23, 42, 0.7);
+            --glass-border: rgba(148, 163, 184, 0.1);
+            --success: #10b981;
+            --warning: #f59e0b;
+            --error: #ef4444;
+        }
+
+        body {
+            font-family: 'Inter', 'Cairo', sans-serif;
+            background: var(--primary-bg);
+            color: var(--text-primary);
+            overflow-x: hidden;
+            line-height: 1.6;
+        }
+
+        body[dir="rtl"] {
+            font-family: 'Cairo', 'Inter', sans-serif;
+        }
+
+        /* Animated Background */
+        .animated-bg {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+            background: linear-gradient(135deg, #0a0e27 0%, #141938 50%, #1e1b4b 100%);
+        }
+
+        .animated-bg::before {
+            content: '';
+            position: absolute;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle at 20% 50%, rgba(124, 58, 237, 0.15) 0%, transparent 50%),
+                        radial-gradient(circle at 80% 80%, rgba(59, 130, 246, 0.15) 0%, transparent 50%),
+                        radial-gradient(circle at 40% 20%, rgba(236, 72, 153, 0.1) 0%, transparent 50%);
+            animation: bgAnimation 20s ease-in-out infinite;
+        }
+
+        @keyframes bgAnimation {
+            0%, 100% { transform: translate(0, 0) rotate(0deg); }
+            50% { transform: translate(-50px, -50px) rotate(180deg); }
+        }
+
+        /* Glassmorphism Components */
+        .glass {
+            background: var(--glass-bg);
+            backdrop-filter: blur(20px) saturate(180%);
+            -webkit-backdrop-filter: blur(20px) saturate(180%);
+            border: 1px solid var(--glass-border);
+            border-radius: 20px;
+            box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.37);
+        }
+
+        /* Navigation */
+        nav {
+            position: fixed;
+            top: 20px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 95%;
+            max-width: 1400px;
+            z-index: 1000;
+            padding: 15px 30px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 28px;
+            font-weight: 900;
+            background: linear-gradient(135deg, var(--accent-purple), var(--accent-blue), var(--accent-cyan));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            letter-spacing: -1px;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 30px;
+            list-style: none;
+            align-items: center;
+        }
+
+        .nav-links a {
+            color: var(--text-secondary);
+            text-decoration: none;
+            font-weight: 500;
+            transition: all 0.3s ease;
+            position: relative;
+        }
+
+        .nav-links a:hover {
+            color: var(--text-primary);
+        }
+
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: linear-gradient(90deg, var(--accent-purple), var(--accent-blue));
+            transition: width 0.3s ease;
+        }
+
+        .nav-links a:hover::after {
+            width: 100%;
+        }
+
+        .lang-switch {
+            padding: 8px 20px;
+            background: linear-gradient(135deg, var(--accent-purple), var(--accent-blue));
+            border: none;
+            border-radius: 25px;
+            color: white;
+            cursor: pointer;
+            font-weight: 600;
+            transition: all 0.3s ease;
+        }
+
+        .lang-switch:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 20px rgba(124, 58, 237, 0.4);
+        }
+
+        /* Hero Section */
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 120px 20px 60px;
+            text-align: center;
+        }
+
+        .hero-content h1 {
+            font-size: clamp(40px, 8vw, 80px);
+            font-weight: 900;
+            margin-bottom: 20px;
+            background: linear-gradient(135deg, #fff, var(--accent-cyan), var(--accent-purple));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            line-height: 1.2;
+        }
+
+        .hero-content p {
+            font-size: clamp(18px, 3vw, 24px);
+            color: var(--text-secondary);
+            margin-bottom: 40px;
+            max-width: 800px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .cta-buttons {
+            display: flex;
+            gap: 20px;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        .btn {
+            padding: 16px 40px;
+            border-radius: 50px;
+            font-weight: 700;
+            font-size: 16px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            border: none;
+            text-decoration: none;
+            display: inline-block;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, var(--accent-purple), var(--accent-blue));
+            color: white;
+            box-shadow: 0 10px 30px rgba(124, 58, 237, 0.3);
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 15px 40px rgba(124, 58, 237, 0.5);
+        }
+
+        .btn-secondary {
+            background: transparent;
+            color: var(--text-primary);
+            border: 2px solid var(--accent-purple);
+        }
+
+        .btn-secondary:hover {
+            background: var(--accent-purple);
+            transform: translateY(-3px);
+        }
+
+        /* Features Section */
+        .features {
+            padding: 100px 20px;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: clamp(35px, 6vw, 60px);
+            font-weight: 900;
+            margin-bottom: 60px;
+            background: linear-gradient(135deg, var(--accent-cyan), var(--accent-purple));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+            margin-bottom: 80px;
+        }
+
+        .feature-card {
+            padding: 40px;
+            transition: all 0.4s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .feature-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, var(--accent-purple), var(--accent-blue));
+            opacity: 0;
+            transition: opacity 0.4s ease;
+            z-index: -1;
+        }
+
+        .feature-card:hover::before {
+            opacity: 0.1;
+        }
+
+        .feature-card:hover {
+            transform: translateY(-10px);
+            border-color: var(--accent-purple);
+        }
+
+        .feature-icon {
+            font-size: 50px;
+            background: linear-gradient(135deg, var(--accent-purple), var(--accent-blue));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-bottom: 20px;
+        }
+
+        .feature-card h3 {
+            font-size: 24px;
+            margin-bottom: 15px;
+            color: var(--text-primary);
+        }
+
+        .feature-card p {
+            color: var(--text-secondary);
+            line-height: 1.8;
+        }
+
+        /* Pricing Section */
+        .pricing {
+            padding: 100px 20px;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .pricing-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 30px;
+            margin-top: 60px;
+        }
+
+        .pricing-card {
+            padding: 50px 30px;
+            text-align: center;
+            position: relative;
+            transition: all 0.4s ease;
+        }
+
+        .pricing-card.featured {
+            border: 2px solid var(--accent-purple);
+            transform: scale(1.05);
+        }
+
+        .pricing-card:hover {
+            transform: translateY(-10px) scale(1.02);
+        }
+
+        .pricing-card.featured:hover {
+            transform: translateY(-10px) scale(1.07);
+        }
+
+        .plan-badge {
+            display: inline-block;
+            padding: 8px 20px;
+            background: linear-gradient(135deg, var(--accent-purple), var(--accent-blue));
+            border-radius: 20px;
+            font-size: 14px;
+            font-weight: 700;
+            margin-bottom: 20px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .plan-name {
+            font-size: 32px;
+            font-weight: 900;
+            margin-bottom: 15px;
+        }
+
+        .plan-price {
+            font-size: 48px;
+            font-weight: 900;
+            margin-bottom: 10px;
+            background: linear-gradient(135deg, var(--accent-cyan), var(--accent-purple));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .plan-period {
+            color: var(--text-secondary);
+            margin-bottom: 30px;
+        }
+
+        .plan-features {
+            list-style: none;
+            margin-bottom: 40px;
+            text-align: right;
+        }
+
+        .plan-features li {
+            padding: 12px 0;
+            color: var(--text-secondary);
+            border-bottom: 1px solid var(--glass-border);
+        }
+
+        .plan-features li i {
+            color: var(--success);
+            margin-left: 10px;
+        }
+
+        /* Auth Modal */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.8);
+            backdrop-filter: blur(10px);
+            z-index: 2000;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+
+        .modal.active {
+            display: flex;
+        }
+
+        .modal-content {
+            max-width: 500px;
+            width: 100%;
+            padding: 50px 40px;
+            position: relative;
+        }
+
+        .close-modal {
+            position: absolute;
+            top: 20px;
+            left: 20px;
+            font-size: 30px;
+            cursor: pointer;
+            color: var(--text-secondary);
+            transition: all 0.3s ease;
+        }
+
+        .close-modal:hover {
+            color: var(--text-primary);
+            transform: rotate(90deg);
+        }
+
+        .modal-content h2 {
+            font-size: 32px;
+            margin-bottom: 30px;
+            text-align: center;
+        }
+
+        .form-group {
+            margin-bottom: 25px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 10px;
+            color: var(--text-secondary);
+            font-weight: 600;
+        }
+
+        .form-group input {
+            width: 100%;
+            padding: 15px 20px;
+            background: var(--glass-bg);
+            border: 1px solid var(--glass-border);
+            border-radius: 12px;
+            color: var(--text-primary);
+            font-size: 16px;
+            transition: all 0.3s ease;
+        }
+
+        .form-group input:focus {
+            outline: none;
+            border-color: var(--accent-purple);
+            box-shadow: 0 0 0 3px rgba(124, 58, 237, 0.1);
+        }
+
+        .form-group input::placeholder {
+            color: var(--text-secondary);
+            opacity: 0.5;
+        }
+
+        .auth-tabs {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 30px;
+        }
+
+        .auth-tab {
+            flex: 1;
+            padding: 12px;
+            background: transparent;
+            border: 2px solid var(--glass-border);
+            border-radius: 10px;
+            color: var(--text-secondary);
+            cursor: pointer;
+            font-weight: 600;
+            transition: all 0.3s ease;
+        }
+
+        .auth-tab.active {
+            background: linear-gradient(135deg, var(--accent-purple), var(--accent-blue));
+            border-color: transparent;
+            color: white;
+        }
+
+        /* Dashboard */
+        .dashboard {
+            display: none;
+            padding: 120px 20px 60px;
+            max-width: 1600px;
+            margin: 0 auto;
+        }
+
+        .dashboard.active {
+            display: block;
+        }
+
+        .dashboard-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 40px;
+            flex-wrap: wrap;
+            gap: 20px;
+        }
+
+        .user-info {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+        }
+
+        .user-avatar {
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, var(--accent-purple), var(--accent-blue));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 24px;
+            font-weight: 900;
+        }
+
+        .user-details h2 {
+            font-size: 24px;
+            margin-bottom: 5px;
+        }
+
+        .user-plan {
+            color: var(--text-secondary);
+            font-size: 14px;
+        }
+
+        .logout-btn {
+            padding: 12px 30px;
+            background: var(--error);
+            border: none;
+            border-radius: 25px;
+            color: white;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .logout-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 20px rgba(239, 68, 68, 0.4);
+        }
+
+        .dashboard-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+            margin-bottom: 40px;
+        }
+
+        .stat-card {
+            padding: 30px;
+            display: flex;
+            align-items: center;
+            gap: 20px;
+        }
+
+        .stat-icon {
+            width: 70px;
+            height: 70px;
+            border-radius: 15px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 30px;
+        }
+
+        .stat-icon.purple {
+            background: linear-gradient(135deg, var(--accent-purple), var(--accent-blue));
+        }
+
+        .stat-icon.blue {
+            background: linear-gradient(135deg, var(--accent-blue), var(--accent-cyan));
+        }
+
+        .stat-icon.pink {
+            background: linear-gradient(135deg, var(--accent-pink), var(--accent-purple));
+        }
+
+        .stat-info h3 {
+            font-size: 14px;
+            color: var(--text-secondary);
+            margin-bottom: 5px;
+        }
+
+        .stat-info p {
+            font-size: 32px;
+            font-weight: 900;
+        }
+
+        /* Connection Cards */
+        .connections-section {
+            margin-bottom: 40px;
+        }
+
+        .connections-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 20px;
+            margin-top: 30px;
+        }
+
+        .connection-card {
+            padding: 30px;
+            text-align: center;
+            transition: all 0.3s ease;
+        }
+
+        .connection-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .connection-icon {
+            width: 80px;
+            height: 80px;
+            margin: 0 auto 20px;
+            border-radius: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 40px;
+        }
+
+        .connection-icon.instagram {
+            background: linear-gradient(45deg, #f09433 0%, #e6683c 25%, #dc2743 50%, #cc2366 75%, #bc1888 100%);
+        }
+
+        .connection-icon.youtube {
+            background: #FF0000;
+        }
+
+        .connection-icon.tiktok {
+            background: linear-gradient(135deg, #00f2ea, #ff0050);
+        }
+
+        .connection-card h3 {
+            margin-bottom: 15px;
+            font-size: 20px;
+        }
+
+        .connection-status {
+            display: inline-block;
+            padding: 6px 15px;
+            border-radius: 20px;
+            font-size: 13px;
+            margin-bottom: 20px;
+            font-weight: 600;
+        }
+
+        .connection-status.connected {
+            background: rgba(16, 185, 129, 0.2);
+            color: var(--success);
+        }
+
+        .connection-status.disconnected {
+            background: rgba(239, 68, 68, 0.2);
+            color: var(--error);
+        }
+
+        .connect-btn {
+            width: 100%;
+            padding: 12px;
+            background: linear-gradient(135deg, var(--accent-purple), var(--accent-blue));
+            border: none;
+            border-radius: 10px;
+            color: white;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .connect-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 20px rgba(124, 58, 237, 0.4);
+        }
+
+        .connect-btn.connected {
+            background: var(--success);
+        }
+
+        /* AI Chat Assistant */
+        .ai-chat-widget {
+            position: fixed;
+            bottom: 30px;
+            left: 30px;
+            z-index: 1500;
+        }
+
+        [dir="ltr"] .ai-chat-widget {
+            left: auto;
+            right: 30px;
+        }
+
+        .chat-toggle {
+            width: 70px;
+            height: 70px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, var(--accent-purple), var(--accent-blue));
+            border: none;
+            color: white;
+            font-size: 30px;
+            cursor: pointer;
+            box-shadow: 0 10px 30px rgba(124, 58, 237, 0.5);
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .chat-toggle:hover {
+            transform: scale(1.1);
+            box-shadow: 0 15px 40px rgba(124, 58, 237, 0.7);
+        }
+
+        .chat-window {
+            display: none;
+            position: absolute;
+            bottom: 90px;
+            left: 0;
+            width: 400px;
+            max-width: calc(100vw - 40px);
+            height: 600px;
+            max-height: calc(100vh - 150px);
+            flex-direction: column;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.5);
+        }
+
+        [dir="ltr"] .chat-window {
+            left: auto;
+            right: 0;
+        }
+
+        .chat-window.active {
+            display: flex;
+        }
+
+        .chat-header {
+            padding: 20px;
+            background: linear-gradient(135deg, var(--accent-purple), var(--accent-blue));
+            border-radius: 20px 20px 0 0;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .chat-avatar {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            background: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 24px;
+        }
+
+        .chat-info h3 {
+            font-size: 18px;
+            margin-bottom: 3px;
+        }
+
+        .chat-status {
+            font-size: 13px;
+            opacity: 0.9;
+        }
+
+        .chat-messages {
+            flex: 1;
+            overflow-y: auto;
+            padding: 20px;
+            background: var(--secondary-bg);
+        }
+
+        .message {
+            margin-bottom: 20px;
+            display: flex;
+            gap: 10px;
+            animation: messageSlide 0.3s ease;
+        }
+
+        @keyframes messageSlide {
+            from {
+                opacity: 0;
+                transform: translateY(10px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .message.user {
+            flex-direction: row-reverse;
+        }
+
+        .message-avatar {
+            width: 35px;
+            height: 35px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, var(--accent-purple), var(--accent-blue));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 16px;
+            flex-shrink: 0;
+        }
+
+        .message-content {
+            max-width: 70%;
+            padding: 12px 18px;
+            border-radius: 18px;
+            line-height: 1.5;
+        }
+
+        .message.ai .message-content {
+            background: var(--glass-bg);
+            border: 1px solid var(--glass-border);
+        }
+
+        .message.user .message-content {
+            background: linear-gradient(135deg, var(--accent-purple), var(--accent-blue));
+        }
+
+        .message-time {
+            font-size: 11px;
+            color: var(--text-secondary);
+            margin-top: 5px;
+            text-align: center;
+        }
+
+        .chat-input-area {
+            padding: 20px;
+            background: var(--secondary-bg);
+            border-radius: 0 0 20px 20px;
+            border-top: 1px solid var(--glass-border);
+        }
+
+        .chat-input-wrapper {
+            display: flex;
+            gap: 10px;
+            align-items: center;
+        }
+
+        .chat-input {
+            flex: 1;
+            padding: 12px 18px;
+            background: var(--glass-bg);
+            border: 1px solid var(--glass-border);
+            border-radius: 25px;
+            color: var(--text-primary);
+            font-size: 14px;
+        }
+
+        .chat-input:focus {
+            outline: none;
+            border-color: var(--accent-purple);
+        }
+
+        .send-btn {
+            width: 45px;
+            height: 45px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, var(--accent-purple), var(--accent-blue));
+            border: none;
+            color: white;
+            font-size: 18px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .send-btn:hover {
+            transform: scale(1.1);
+        }
+
+        /* Video Creator Section */
+        .video-creator {
+            padding: 40px;
+            margin-bottom: 40px;
+        }
+
+        .video-form {
+            display: grid;
+            gap: 25px;
+            margin-top: 30px;
+        }
+
+        .form-row {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+        }
+
+        textarea.form-control {
+            min-height: 120px;
+            resize: vertical;
+            font-family: inherit;
+        }
+
+        .form-control {
+            width: 100%;
+            padding: 15px 20px;
+            background: var(--glass-bg);
+            border: 1px solid var(--glass-border);
+            border-radius: 12px;
+            color: var(--text-primary);
+            font-size: 16px;
+            transition: all 0.3s ease;
+        }
+
+        .form-control:focus {
+            outline: none;
+            border-color: var(--accent-purple);
+            box-shadow: 0 0 0 3px rgba(124, 58, 237, 0.1);
+        }
+
+        select.form-control {
+            cursor: pointer;
+        }
+
+        .generate-video-btn {
+            padding: 18px 40px;
+            background: linear-gradient(135deg, var(--accent-purple), var(--accent-blue));
+            border: none;
+            border-radius: 15px;
+            color: white;
+            font-weight: 700;
+            font-size: 16px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .generate-video-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 30px rgba(124, 58, 237, 0.5);
+        }
+
+        .generate-video-btn:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+        }
+
+        /* Analytics Section */
+        .analytics-section {
+            padding: 40px;
+            margin-bottom: 40px;
+        }
+
+        .analytics-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 25px;
+            margin-top: 30px;
+        }
+
+        .analytics-card {
+            padding: 30px;
+        }
+
+        .analytics-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+        }
+
+        .analytics-card h4 {
+            font-size: 16px;
+            color: var(--text-secondary);
+        }
+
+        .trend {
+            display: flex;
+            align-items: center;
+            gap: 5px;
+            font-size: 14px;
+        }
+
+        .trend.up {
+            color: var(--success);
+        }
+
+        .trend.down {
+            color: var(--error);
+        }
+
+        .analytics-value {
+            font-size: 36px;
+            font-weight: 900;
+            margin-bottom: 10px;
+        }
+
+        .analytics-chart {
+            height: 60px;
+            background: linear-gradient(135deg, rgba(124, 58, 237, 0.1), rgba(59, 130, 246, 0.1));
+            border-radius: 10px;
+            margin-top: 15px;
+        }
+
+        /* Loading Animation */
+        .loading {
+            display: inline-block;
+            width: 20px;
+            height: 20px;
+            border: 3px solid rgba(255, 255, 255, 0.3);
+            border-radius: 50%;
+            border-top-color: white;
+            animation: spin 0.8s linear infinite;
+        }
+
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+
+        /* Notification Toast */
+        .notification {
+            position: fixed;
+            top: 100px;
+            right: 30px;
+            padding: 20px 30px;
+            background: var(--glass-bg);
+            backdrop-filter: blur(20px);
+            border: 1px solid var(--glass-border);
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+            transform: translateX(400px);
+            transition: transform 0.3s ease;
+            z-index: 3000;
+            max-width: 350px;
+        }
+
+        [dir="rtl"] .notification {
+            right: auto;
+            left: 30px;
+            transform: translateX(-400px);
+        }
+
+        .notification.show {
+            transform: translateX(0);
+        }
+
+        .notification.success {
+            border-left: 4px solid var(--success);
+        }
+
+        .notification.error {
+            border-left: 4px solid var(--error);
+        }
+
+        .notification.warning {
+            border-left: 4px solid var(--warning);
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            nav {
+                padding: 15px 20px;
+            }
+
+            .nav-links {
+                display: none;
+            }
+
+            .hero-content h1 {
+                font-size: 40px;
+            }
+
+            .features-grid,
+            .pricing-grid,
+            .dashboard-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .pricing-card.featured {
+                transform: scale(1);
+            }
+
+            .chat-window {
+                width: calc(100vw - 40px);
+                height: calc(100vh - 140px);
+            }
+
+            .ai-chat-widget {
+                bottom: 20px;
+                left: 20px;
+            }
+
+            [dir="ltr"] .ai-chat-widget {
+                right: 20px;
+            }
+
+            .dashboard-header {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+        }
+
+        /* Scrollbar Styling */
+        ::-webkit-scrollbar {
+            width: 10px;
+        }
+
+        ::-webkit-scrollbar-track {
+            background: var(--secondary-bg);
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background: linear-gradient(135deg, var(--accent-purple), var(--accent-blue));
+            border-radius: 10px;
+        }
+
+        ::-webkit-scrollbar-thumb:hover {
+            background: linear-gradient(135deg, var(--accent-blue), var(--accent-purple));
+        }
+
+        /* Action Buttons in Chat */
+        .quick-actions {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-top: 10px;
+        }
+
+        .quick-action-btn {
+            padding: 8px 16px;
+            background: var(--glass-bg);
+            border: 1px solid var(--glass-border);
+            border-radius: 20px;
+            color: var(--text-primary);
+            font-size: 13px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .quick-action-btn:hover {
+            background: linear-gradient(135deg, var(--accent-purple), var(--accent-blue));
+            border-color: transparent;
+        }
+
+        /* Payment Instructions */
+        .payment-info {
+            padding: 30px;
+            margin-top: 20px;
+            border-right: 4px solid var(--accent-purple);
+        }
+
+        [dir="ltr"] .payment-info {
+            border-right: none;
+            border-left: 4px solid var(--accent-purple);
+        }
+
+        .payment-info h4 {
+            margin-bottom: 15px;
+            font-size: 20px;
+        }
+
+        .payment-info p {
+            color: var(--text-secondary);
+            line-height: 1.8;
+            margin-bottom: 10px;
+        }
+
+        .payment-number {
+            font-size: 24px;
+            font-weight: 900;
+            color: var(--accent-cyan);
+            direction: ltr;
+            text-align: center;
+            padding: 15px;
+            background: var(--glass-bg);
+            border-radius: 10px;
+            margin: 20px 0;
+        }
+
+        /* Upload Area */
+        .upload-area {
+            padding: 40px;
+            border: 2px dashed var(--glass-border);
+            border-radius: 15px;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            margin-top: 20px;
+        }
+
+        .upload-area:hover {
+            border-color: var(--accent-purple);
+            background: rgba(124, 58, 237, 0.05);
+        }
+
+        .upload-area i {
+            font-size: 50px;
+            color: var(--accent-purple);
+            margin-bottom: 15px;
+        }
+
+        .upload-area p {
+            color: var(--text-secondary);
+        }
+
+        /* Marketing Plans */
+        .marketing-plans {
+            padding: 40px;
+            margin-bottom: 40px;
+        }
+
+        .plans-list {
+            display: grid;
+            gap: 20px;
+            margin-top: 30px;
+        }
+
+        .plan-item {
+            padding: 25px;
+            transition: all 0.3s ease;
+        }
+
+        .plan-item:hover {
+            transform: translateX(-5px);
+            border-color: var(--accent-purple);
+        }
+
+        [dir="ltr"] .plan-item:hover {
+            transform: translateX(5px);
+        }
+
+        .plan-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: start;
+            margin-bottom: 15px;
+        }
+
+        .plan-number {
+            width: 40px;
+            height: 40px;
+            border-radius: 10px;
+            background: linear-gradient(135deg, var(--accent-purple), var(--accent-blue));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 900;
+        }
+
+        .plan-item h4 {
+            flex: 1;
+            margin: 0 15px;
+            font-size: 20px;
+        }
+
+        .plan-type {
+            padding: 6px 15px;
+            border-radius: 15px;
+            font-size: 12px;
+            font-weight: 700;
+        }
+
+        .plan-type.free {
+            background: rgba(16, 185, 129, 0.2);
+            color: var(--success);
+        }
+
+        .plan-type.premium {
+            background: rgba(124, 58, 237, 0.2);
+            color: var(--accent-purple);
+        }
+
+        .plan-description {
+            color: var(--text-secondary);
+            line-height: 1.8;
+            margin-bottom: 15px;
+        }
+
+        .plan-steps {
+            list-style: none;
+            margin-top: 15px;
+        }
+
+        .plan-steps li {
+            padding: 8px 0;
+            color: var(--text-secondary);
+            padding-right: 25px;
+            position: relative;
+        }
+
+        [dir="ltr"] .plan-steps li {
+            padding-right: 0;
+            padding-left: 25px;
+        }
+
+        .plan-steps li::before {
+            content: '←';
+            position: absolute;
+            right: 0;
+            color: var(--accent-purple);
+        }
+
+        [dir="ltr"] .plan-steps li::before {
+            content: '→';
+            right: auto;
+            left: 0;
+        }
+
+        .execute-plan-btn {
+            width: 100%;
+            padding: 12px;
+            background: linear-gradient(135deg, var(--accent-purple), var(--accent-blue));
+            border: none;
+            border-radius: 10px;
+            color: white;
+            font-weight: 600;
+            cursor: pointer;
+            margin-top: 15px;
+            transition: all 0.3s ease;
+        }
+
+        .execute-plan-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 20px rgba(124, 58, 237, 0.4);
+        }
+    </style>
+</head>
+<body dir="rtl">
+    <div class="animated-bg"></div>
+
+    <!-- Navigation -->
+    <nav class="glass">
+        <div class="logo">Tenvora Agent</div>
+        <ul class="nav-links">
+            <li><a href="#home" data-translate="nav_home">الرئيسية</a></li>
+            <li><a href="#features" data-translate="nav_features">المميزات</a></li>
+            <li><a href="#pricing" data-translate="nav_pricing">الأسعار</a></li>
+            <li><a href="#contact" data-translate="nav_contact">تواصل معنا</a></li>
+        </ul>
+        <button class="lang-switch" onclick="toggleLanguage()">
+            <i class="fas fa-language"></i> EN
+        </button>
+    </nav>
+
+    <!-- Landing Page -->
+    <div id="landingPage">
+        <!-- Hero Section -->
+        <section class="hero" id="home">
+            <div class="hero-content">
+                <h1 data-translate="hero_title">قوة الذكاء الاصطناعي<br>لنجاح قنواتك</h1>
+                <p data-translate="hero_subtitle">منصة تسويق متكاملة تعتمد على الذكاء الاصطناعي لتحليل محتواك وإنشاء خطط تسويقية احترافية وإدارة قنواتك بذكاء</p>
+                <div class="cta-buttons">
+                    <button class="btn btn-primary" onclick="openAuthModal('signup')" data-translate="cta_start">ابدأ الآن مجاناً</button>
+                    <button class="btn btn-secondary" onclick="openAuthModal('login')" data-translate="cta_login">تسجيل الدخول</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- Features Section -->
+        <section class="features" id="features">
+            <h2 class="section-title" data-translate="features_title">مميزات استثنائية</h2>
+            <div class="features-grid">
+                <div class="feature-card glass">
+                    <div class="feature-icon">
+                        <i class="fas fa-brain"></i>
+                    </div>
+                    <h3 data-translate="feature1_title">تحليل ذكي للمحتوى</h3>
+                    <p data-translate="feature1_desc">يقوم الذكاء الاصطناعي بتحليل محتوى قناتك بدقة فائقة وفهم جمهورك واتجاهات المحتوى لديك</p>
+                </div>
+
+                <div class="feature-card glass">
+                    <div class="feature-icon">
+                        <i class="fas fa-rocket"></i>
+                    </div>
+                    <h3 data-translate="feature2_title">خطط تسويقية مخصصة</h3>
+                    <p data-translate="feature2_desc">احصل على 5 خطط تسويقية مجانية مصممة خصيصاً لقناتك مع إمكانية الوصول لخطط متقدمة</p>
+                </div>
+
+                <div class="feature-card glass">
+                    <div class="feature-icon">
+                        <i class="fas fa-video"></i>
+                    </div>
+                    <h3 data-translate="feature3_title">إنشاء فيديوهات بالذكاء الاصطناعي</h3>
+                    <p data-translate="feature3_desc">أنشئ فيديوهات ترويجية احترافية بتعليق صوتي واقعي وانشرها مباشرة على قنواتك</p>
+                </div>
+
+                <div class="feature-card glass">
+                    <div class="feature-icon">
+                        <i class="fas fa-chart-line"></i>
+                    </div>
+                    <h3 data-translate="feature4_title">تحليلات متقدمة</h3>
+                    <p data-translate="feature4_desc">احصل على تقارير مفصلة عن أداء قنواتك مع توصيات ذكية لتحسين الوصول والتفاعل</p>
+                </div>
+
+                <div class="feature-card glass">
+                    <div class="feature-icon">
+                        <i class="fas fa-link"></i>
+                    </div>
+                    <h3 data-translate="feature5_title">ربط متعدد القنوات</h3>
+                    <p data-translate="feature5_desc">اربط حساباتك على Instagram وYouTube وTikTok وأدرها جميعاً من مكان واحد</p>
+                </div>
+
+                <div class="feature-card glass">
+                    <div class="feature-icon">
+                        <i class="fas fa-envelope"></i>
+                    </div>
+                    <h3 data-translate="feature6_title">إدارة البريد الإلكتروني</h3>
+                    <p data-translate="feature6_desc">تحكم في Gmail من خلال المحادثة مع الذكاء الاصطناعي وأتمت الردود بذكاء</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Pricing Section -->
+        <section class="pricing" id="pricing">
+            <h2 class="section-title" data-translate="pricing_title">باقات مناسبة للجميع</h2>
+            <div class="pricing-grid">
+                <!-- Starter Plan -->
+                <div class="pricing-card glass">
+                    <span class="plan-badge" data-translate="plan_starter">المبتدئ</span>
+                    <h3 class="plan-name" data-translate="starter_name">الباقة المجانية</h3>
+                    <div class="plan-price">0 <span style="font-size: 24px;">جنيه</span></div>
+                    <p class="plan-period" data-translate="per_month">شهرياً</p>
+                    <ul class="plan-features">
+                        <li><i class="fas fa-check"></i> <span data-translate="starter_f1">ربط قناة واحدة</span></li>
+                        <li><i class="fas fa-check"></i> <span data-translate="starter_f2">5 خطط تسويقية مجانية</span></li>
+                        <li><i class="fas fa-check"></i> <span data-translate="starter_f3">تحليل أساسي للمحتوى</span></li>
+                        <li><i class="fas fa-check"></i> <span data-translate="starter_f4">دعم فني أساسي</span></li>
+                    </ul>
+                    <button class="btn btn-primary" onclick="selectPlan('starter')" data-translate="choose_plan">اختر الباقة</button>
+                </div>
+
+                <!-- Professional Plan -->
+                <div class="pricing-card glass featured">
+                    <span class="plan-badge" data-translate="plan_pro">الأكثر شعبية</span>
+                    <h3 class="plan-name" data-translate="pro_name">الباقة الاحترافية</h3>
+                    <div class="plan-price">299 <span style="font-size: 24px;">جنيه</span></div>
+                    <p class="plan-period" data-translate="per_month">شهرياً</p>
+                    <ul class="plan-features">
+                        <li><i class="fas fa-check"></i> <span data-translate="pro_f1">ربط 5 قنوات</span></li>
+                        <li><i class="fas fa-check"></i> <span data-translate="pro_f2">خطط تسويقية غير محدودة</span></li>
+                        <li><i class="fas fa-check"></i> <span data-translate="pro_f3">إنشاء 20 فيديو شهرياً</span></li>
+                        <li><i class="fas fa-check"></i> <span data-translate="pro_f4">تحليلات متقدمة</span></li>
+                        <li><i class="fas fa-check"></i> <span data-translate="pro_f5">نشر تلقائي للمحتوى</span></li>
+                        <li><i class="fas fa-check"></i> <span data-translate="pro_f6">دعم فني ذو أولوية</span></li>
+                    </ul>
+                    <button class="btn btn-primary" onclick="selectPlan('professional')" data-translate="choose_plan">اختر الباقة</button>
+                </div>
+
+                <!-- Enterprise Plan -->
+                <div class="pricing-card glass">
+                    <span class="plan-badge" data-translate="plan_enterprise">للشركات</span>
+                    <h3 class="plan-name" data-translate="enterprise_name">باقة الأعمال</h3>
+                    <div class="plan-price">799 <span style="font-size: 24px;">جنيه</span></div>
+                    <p class="plan-period" data-translate="per_month">شهرياً</p>
+                    <ul class="plan-features">
+                        <li><i class="fas fa-check"></i> <span data-translate="enterprise_f1">قنوات غير محدودة</span></li>
+                        <li><i class="fas fa-check"></i> <span data-translate="enterprise_f2">كل مميزات الباقة الاحترافية</span></li>
+                        <li><i class="fas fa-check"></i> <span data-translate="enterprise_f3">فيديوهات غير محدودة</span></li>
+                        <li><i class="fas fa-check"></i> <span data-translate="enterprise_f4">مدير حساب مخصص</span></li>
+                        <li><i class="fas fa-check"></i> <span data-translate="enterprise_f5">تكامل API مخصص</span></li>
+                        <li><i class="fas fa-check"></i> <span data-translate="enterprise_f6">تدريب وورش عمل</span></li>
+                        <li><i class="fas fa-check"></i> <span data-translate="enterprise_f7">دعم فني على مدار الساعة</span></li>
+                    </ul>
+                    <button class="btn btn-primary" onclick="selectPlan('enterprise')" data-translate="choose_plan">اختر الباقة</button>
+                </div>
+            </div>
+
+            <!-- Payment Instructions -->
+            <div class="payment-info glass">
+                <h4 data-translate="payment_title">طريقة الدفع</h4>
+                <p data-translate="payment_method">الدفع عن طريق التحويل البنكي إلى فودافون كاش فقط</p>
+                <div class="payment-number">01031509889</div>
+                <p data-translate="payment_instructions">بعد التحويل، قم برفع صورة الإيصال عند الاشتراك وسيتم مراجعة طلبك خلال 24 ساعة</p>
+            </div>
+        </section>
+    </div>
+
+    <!-- Dashboard (Hidden by default) -->
+    <div id="dashboard" class="dashboard">
+        <!-- Dashboard Header -->
+        <div class="dashboard-header">
+            <div class="user-info">
+                <div class="user-avatar" id="userAvatar">M</div>
+                <div class="user-details">
+                    <h2 id="userName" data-translate="welcome">مرحباً بك</h2>
+                    <p class="user-plan" id="userPlan" data-translate="free_plan">الباقة المجانية</p>
+                </div>
+            </div>
+            <button class="logout-btn" onclick="logout()">
+                <i class="fas fa-sign-out-alt"></i> <span data-translate="logout">تسجيل الخروج</span>
+            </button>
+        </div>
+
+        <!-- Stats Overview -->
+        <div class="dashboard-grid">
+            <div class="stat-card glass">
+                <div class="stat-icon purple">
+                    <i class="fas fa-eye"></i>
+                </div>
+                <div class="stat-info">
+                    <h3 data-translate="total_views">إجمالي المشاهدات</h3>
+                    <p id="totalViews">0</p>
+                </div>
+            </div>
+
+            <div class="stat-card glass">
+                <div class="stat-icon blue">
+                    <i class="fas fa-users"></i>
+                </div>
+                <div class="stat-info">
+                    <h3 data-translate="followers">المتابعون</h3>
+                    <p id="totalFollowers">0</p>
+                </div>
+            </div>
+
+            <div class="stat-card glass">
+                <div class="stat-icon pink">
+                    <i class="fas fa-heart"></i>
+                </div>
+                <div class="stat-info">
+                    <h3 data-translate="engagement">معدل التفاعل</h3>
+                    <p id="engagementRate">0%</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Connect Channels -->
+        <div class="connections-section">
+            <h2 class="section-title" data-translate="connect_channels">ربط القنوات</h2>
+            <div class="connections-grid">
+                <div class="connection-card glass">
+                    <div class="connection-icon instagram">
+                        <i class="fab fa-instagram"></i>
+                    </div>
+                    <h3>Instagram</h3>
+                    <span class="connection-status disconnected" id="instagramStatus" data-translate="disconnected">غير متصل</span>
+                    <button class="connect-btn" onclick="connectPlatform('instagram')" id="instagramBtn" data-translate="connect">ربط الحساب</button>
+                </div>
+
+                <div class="connection-card glass">
+                    <div class="connection-icon youtube">
+                        <i class="fab fa-youtube"></i>
+                    </div>
+                    <h3>YouTube</h3>
+                    <span class="connection-status disconnected" id="youtubeStatus" data-translate="disconnected">غير متصل</span>
+                    <button class="connect-btn" onclick="connectPlatform('youtube')" id="youtubeBtn" data-translate="connect">ربط الحساب</button>
+                </div>
+
+                <div class="connection-card glass">
+                    <div class="connection-icon tiktok">
+                        <i class="fab fa-tiktok"></i>
+                    </div>
+                    <h3>TikTok</h3>
+                    <span class="connection-status disconnected" id="tiktokStatus" data-translate="disconnected">غير متصل</span>
+                    <button class="connect-btn" onclick="connectPlatform('tiktok')" id="tiktokBtn" data-translate="connect">ربط الحساب</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Marketing Plans -->
+        <div class="marketing-plans glass">
+            <h2 data-translate="marketing_plans_title">خطط التسويق الموصى بها</h2>
+            <p style="color: var(--text-secondary); margin-top: 10px;" data-translate="marketing_plans_subtitle">بناءً على تحليل محتوى قناتك، إليك أفضل 5 خطط تسويقية مجانية</p>
+            
+            <div class="plans-list" id="marketingPlansList">
+                <!-- Plans will be generated dynamically -->
+            </div>
+        </div>
+
+        <!-- AI Video Creator -->
+        <div class="video-creator glass">
+            <h2 data-translate="video_creator_title">إنشاء فيديو بالذكاء الاصطناعي</h2>
+            <p style="color: var(--text-secondary); margin-top: 10px;" data-translate="video_creator_subtitle">أنشئ فيديوهات ترويجية احترافية بتعليق صوتي واقعي</p>
+            
+            <form class="video-form" onsubmit="generateVideo(event)">
+                <div class="form-row">
+                    <input type="text" class="form-control" placeholder="عنوان الفيديو" data-translate-placeholder="video_title" required>
+                    <select class="form-control" required>
+                        <option value="" data-translate="select_duration">اختر المدة</option>
+                        <option value="15">15 ثانية</option>
+                        <option value="30">30 ثانية</option>
+                        <option value="60">60 ثانية</option>
+                    </select>
+                </div>
+                
+                <textarea class="form-control" placeholder="نص الفيديو / السيناريو" data-translate-placeholder="video_script" required></textarea>
+                
+                <div class="form-row">
+                    <select class="form-control" required>
+                        <option value="" data-translate="voice_type">نوع الصوت</option>
+                        <option value="male">صوت رجالي</option>
+                        <option value="female">صوت نسائي</option>
+                    </select>
+                    <select class="form-control" id="publishChannel">
+                        <option value="" data-translate="select_channel">اختر القناة للنشر</option>
+                        <option value="instagram">Instagram</option>
+                        <option value="youtube">YouTube</option>
+                        <option value="tiktok">TikTok</option>
+                    </select>
+                </div>
+                
+                <button type="submit" class="generate-video-btn">
+                    <i class="fas fa-magic"></i> <span data-translate="generate_video">إنشاء الفيديو</span>
+                </button>
+            </form>
+        </div>
+
+        <!-- Analytics -->
+        <div class="analytics-section glass">
+            <h2 data-translate="analytics_title">التحليلات والإحصائيات</h2>
+            <div class="analytics-grid">
+                <div class="analytics-card glass">
+                    <div class="analytics-header">
+                        <h4 data-translate="weekly_growth">النمو الأسبوعي</h4>
+                        <span class="trend up">
+                            <i class="fas fa-arrow-up"></i> 12.5%
+                        </span>
+                    </div>
+                    <div class="analytics-value">1,248</div>
+                    <p style="color: var(--text-secondary); font-size: 14px;" data-translate="new_followers">متابع جديد</p>
+                    <div class="analytics-chart"></div>
+                </div>
+
+                <div class="analytics-card glass">
+                    <div class="analytics-header">
+                        <h4 data-translate="engagement_rate">معدل التفاعل</h4>
+                        <span class="trend up">
+                            <i class="fas fa-arrow-up"></i> 8.3%
+                        </span>
+                    </div>
+                    <div class="analytics-value">4.7%</div>
+                    <p style="color: var(--text-secondary); font-size: 14px;" data-translate="above_average">أعلى من المتوسط</p>
+                    <div class="analytics-chart"></div>
+                </div>
+
+                <div class="analytics-card glass">
+                    <div class="analytics-header">
+                        <h4 data-translate="reach">الوصول</h4>
+                        <span class="trend up">
+                            <i class="fas fa-arrow-up"></i> 23.1%
+                        </span>
+                    </div>
+                    <div class="analytics-value">45.2K</div>
+                    <p style="color: var(--text-secondary); font-size: 14px;" data-translate="unique_users">مستخدم فريد</p>
+                    <div class="analytics-chart"></div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Authentication Modal -->
+    <div class="modal" id="authModal">
+        <div class="modal-content glass">
+            <span class="close-modal" onclick="closeAuthModal()">×</span>
+            
+            <div class="auth-tabs">
+                <button class="auth-tab active" onclick="switchAuthTab('login')" data-translate="login">تسجيل الدخول</button>
+                <button class="auth-tab" onclick="switchAuthTab('signup')" data-translate="signup">إنشاء حساب</button>
+            </div>
+
+            <!-- Login Form -->
+            <form id="loginForm" onsubmit="handleLogin(event)">
+                <h2 data-translate="welcome_back">مرحباً بعودتك!</h2>
+                <div class="form-group">
+                    <label data-translate="email">البريد الإلكتروني</label>
+                    <input type="email" placeholder="example@tenvora.online" data-translate-placeholder="email_placeholder" required>
+                </div>
+                <div class="form-group">
+                    <label data-translate="password">كلمة المرور</label>
+                    <input type="password" placeholder="••••••••" required>
+                </div>
+                <button type="submit" class="btn btn-primary" style="width: 100%; margin-top: 20px;">
+                    <span data-translate="login">تسجيل الدخول</span>
+                </button>
+            </form>
+
+            <!-- Signup Form -->
+            <form id="signupForm" style="display: none;" onsubmit="handleSignup(event)">
+                <h2 data-translate="create_account">إنشاء حساب جديد</h2>
+                <div class="form-group">
+                    <label data-translate="full_name">الاسم الكامل</label>
+                    <input type="text" id="signupName" placeholder="أحمد محمد" data-translate-placeholder="name_placeholder" required>
+                </div>
+                <div class="form-group">
+                    <label data-translate="email">البريد الإلكتروني</label>
+                    <input type="email" id="signupEmail" placeholder="example@tenvora.online" data-translate-placeholder="email_placeholder" required>
+                </div>
+                <div class="form-group">
+                    <label data-translate="password">كلمة المرور</label>
+                    <input type="password" id="signupPassword" placeholder="••••••••" required>
+                </div>
+                <div class="form-group">
+                    <label data-translate="select_plan_label">اختر الباقة</label>
+                    <select id="selectedPlan" class="form-control" onchange="handlePlanSelection()" required>
+                        <option value="starter" data-translate="starter_name">الباقة المجانية - 0 جنيه</option>
+                        <option value="professional" data-translate="pro_name">الباقة الاحترافية - 299 جنيه/شهر</option>
+                        <option value="enterprise" data-translate="enterprise_name">باقة الأعمال - 799 جنيه/شهر</option>
+                    </select>
+                </div>
+
+                <!-- Payment Upload Area (Hidden for free plan) -->
+                <div id="paymentUploadArea" style="display: none;">
+                    <div class="payment-info glass" style="margin-top: 20px; padding: 20px;">
+                        <h4 data-translate="payment_instructions_title">تعليمات الدفع</h4>
+                        <p data-translate="transfer_to">قم بالتحويل إلى فودافون كاش:</p>
+                        <div class="payment-number">01031509889</div>
+                        <p data-translate="upload_receipt">ثم قم برفع صورة إيصال التحويل أدناه:</p>
+                    </div>
+                    <div class="upload-area" onclick="document.getElementById('receiptUpload').click()">
+                        <input type="file" id="receiptUpload" accept="image/*" style="display: none;" onchange="handleReceiptUpload(event)">
+                        <i class="fas fa-cloud-upload-alt"></i>
+                        <p id="uploadText" data-translate="click_upload">اضغط لرفع إيصال الدفع</p>
+                    </div>
+                </div>
+
+                <button type="submit" class="btn btn-primary" style="width: 100%; margin-top: 20px;" id="signupBtn">
+                    <span data-translate="create_account">إنشاء الحساب</span>
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <!-- AI Chat Widget -->
+    <div class="ai-chat-widget">
+        <button class="chat-toggle" onclick="toggleChat()">
+            <i class="fas fa-comments"></i>
+        </button>
+        
+        <div class="chat-window glass">
+            <div class="chat-header">
+                <div class="chat-avatar">🤖</div>
+                <div class="chat-info">
+                    <h3 data-translate="ai_assistant">أمين - المساعد الذكي</h3>
+                    <p class="chat-status" data-translate="online">متاح الآن</p>
+                </div>
+            </div>
+            
+            <div class="chat-messages" id="chatMessages">
+                <div class="message ai">
+                    <div class="message-avatar">🤖</div>
+                    <div>
+                        <div class="message-content" data-translate="ai_greeting">
+                            مرحباً! 👋 أنا أمين، مساعدك الذكي في Tenvora Agent. 
+                            
+                            يمكنني مساعدتك في:
+                            ✨ ربط حساباتك على وسائل التواصل
+                            📊 تحليل أداء قنواتك
+                            🎥 إنشاء فيديوهات ترويجية
+                            📧 إدارة بريدك الإلكتروني
+                            💡 الحصول على نصائح تسويقية
+                            
+                            كيف يمكنني مساعدتك اليوم؟ 😊
+                        </div>
+                        <div class="message-time">الآن</div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="chat-input-area">
+                <div class="chat-input-wrapper">
+                    <input type="text" class="chat-input" id="chatInput" placeholder="اكتب رسالتك..." data-translate-placeholder="chat_placeholder" onkeypress="handleChatKeypress(event)">
+                    <button class="send-btn" onclick="sendMessage()">
+                        <i class="fas fa-paper-plane"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Notification Toast -->
+    <div class="notification" id="notification">
+        <p id="notificationText"></p>
+    </div>
+    
+    <script>
+                // ============================================================
+        //  API CONNECTION — Tenvora Agent Backend
+        // ============================================================
+        const API_URL = 'https://script.google.com/macros/s/AKfycbwYVt6Ea1dpXGGLJ-NiwHMhTPjoxHWJ0a8t8AOaWa1hDoT6cB8g_BWipSwmMi95exleQw/exec';
+
+        async function api(action, data = {}) {
+            try {
+                const response = await fetch(API_URL, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ action, ...data })
+                });
+                return await response.json();
+            } catch (err) {
+                console.error('API Error:', err);
+                return { success: false, error: 'فشل الاتصال بالخادم' };
+            }
+        }
+
+        async function apiGet(action, params = {}) {
+            try {
+                const query = new URLSearchParams({ action, ...params }).toString();
+                const response = await fetch(`${API_URL}?${query}`);
+                return await response.json();
+            } catch (err) {
+                console.error('API GET Error:', err);
+                return { success: false, error: 'فشل الاتصال بالخادم' };
+            }
+        }
+        // ==================== GLOBAL STATE ====================
+        let currentLanguage = 'ar';
+        let currentUser = null;
+        let connectedPlatforms = {
+            instagram: false,
+            youtube: false,
+            tiktok: false
+        };
+        let uploadedReceipt = null;
+
+        // ==================== TRANSLATIONS ====================
+        const translations = {
+            ar: {
+                nav_home: 'الرئيسية',
+                nav_features: 'المميزات',
+                nav_pricing: 'الأسعار',
+                nav_contact: 'تواصل معنا',
+                hero_title: 'قوة الذكاء الاصطناعي<br>لنجاح قنواتك',
+                hero_subtitle: 'منصة تسويق متكاملة تعتمد على الذكاء الاصطناعي لتحليل محتواك وإنشاء خطط تسويقية احترافية وإدارة قنواتك بذكاء',
+                cta_start: 'ابدأ الآن مجاناً',
+                cta_login: 'تسجيل الدخول',
+                features_title: 'مميزات استثنائية',
+                feature1_title: 'تحليل ذكي للمحتوى',
+                feature1_desc: 'يقوم الذكاء الاصطناعي بتحليل محتوى قناتك بدقة فائقة وفهم جمهورك واتجاهات المحتوى لديك',
+                welcome: 'مرحباً بك',
+                logout: 'تسجيل الخروج',
+                ai_assistant: 'أمين - المساعد الذكي',
+                online: 'متاح الآن',
+                login: 'تسجيل الدخول',
+                signup: 'إنشاء حساب',
+                email: 'البريد الإلكتروني',
+                password: 'كلمة المرور',
+                full_name: 'الاسم الكامل',
+                create_account: 'إنشاء حساب جديد',
+                welcome_back: 'مرحباً بعودتك!',
+                // Add more translations as needed
+            },
+            en: {
+                nav_home: 'Home',
+                nav_features: 'Features',
+                nav_pricing: 'Pricing',
+                nav_contact: 'Contact',
+                hero_title: 'AI-Powered Success<br>For Your Channels',
+                hero_subtitle: 'Integrated marketing platform powered by AI to analyze your content, create professional marketing plans, and manage your channels intelligently',
+                cta_start: 'Start Free Now',
+                cta_login: 'Login',
+                features_title: 'Exceptional Features',
+                feature1_title: 'Intelligent Content Analysis',
+                feature1_desc: 'AI analyzes your channel content with extreme precision and understands your audience and content trends',
+                welcome: 'Welcome',
+                logout: 'Logout',
+                ai_assistant: 'Amin - AI Assistant',
+                online: 'Online Now',
+                login: 'Login',
+                signup: 'Sign Up',
+                email: 'Email',
+                password: 'Password',
+                full_name: 'Full Name',
+                create_account: 'Create New Account',
+                welcome_back: 'Welcome Back!',
+                // Add more translations as needed
+            }
+        };
+
+        // ==================== LANGUAGE SWITCHING ====================
+        function toggleLanguage() {
+            currentLanguage = currentLanguage === 'ar' ? 'en' : 'ar';
+            document.documentElement.dir = currentLanguage === 'ar' ? 'rtl' : 'ltr';
+            document.documentElement.lang = currentLanguage;
+            
+            // Update all translated elements
+            document.querySelectorAll('[data-translate]').forEach(el => {
+                const key = el.getAttribute('data-translate');
+                if (translations[currentLanguage][key]) {
+                    if (el.innerHTML.includes('<br>')) {
+                        el.innerHTML = translations[currentLanguage][key];
+                    } else {
+                        el.textContent = translations[currentLanguage][key];
+                    }
+                }
+            });
+
+            // Update placeholders
+            document.querySelectorAll('[data-translate-placeholder]').forEach(el => {
+                const key = el.getAttribute('data-translate-placeholder');
+                if (translations[currentLanguage][key]) {
+                    el.placeholder = translations[currentLanguage][key];
+                }
+            });
+
+            // Update language button
+            document.querySelector('.lang-switch').innerHTML = `<i class="fas fa-language"></i> ${currentLanguage === 'ar' ? 'EN' : 'AR'}`;
+            
+            showNotification(currentLanguage === 'ar' ? 'تم التبديل إلى العربية ✓' : 'Switched to English ✓', 'success');
+        }
+
+        // ==================== NOTIFICATION SYSTEM ====================
+        function showNotification(message, type = 'success') {
+            const notification = document.getElementById('notification');
+            const notificationText = document.getElementById('notificationText');
+            
+            notificationText.textContent = message;
+            notification.className = `notification ${type}`;
+            notification.classList.add('show');
+            
+            setTimeout(() => {
+                notification.classList.remove('show');
+            }, 3000);
+        }
+
+        // ==================== AUTHENTICATION ====================
+        function openAuthModal(tab = 'login') {
+            document.getElementById('authModal').classList.add('active');
+            switchAuthTab(tab);
+        }
+
+        function closeAuthModal() {
+            document.getElementById('authModal').classList.remove('active');
+        }
+
+        function switchAuthTab(tab) {
+            const loginForm = document.getElementById('loginForm');
+            const signupForm = document.getElementById('signupForm');
+            const tabs = document.querySelectorAll('.auth-tab');
+            
+            tabs.forEach(t => t.classList.remove('active'));
+            
+            if (tab === 'login') {
+                loginForm.style.display = 'block';
+                signupForm.style.display = 'none';
+                tabs[0].classList.add('active');
+            } else {
+                loginForm.style.display = 'none';
+                signupForm.style.display = 'block';
+                tabs[1].classList.add('active');
+            }
+        }
+
+        function handleLogin(event) {
+            event.preventDefault();
+            const email = event.target.querySelector('input[type="email"]').value;
+            
+            // Simulate authentication - In production, this would call your backend API
+            currentUser = {
+                name: 'محمد أحمد',
+                email: email,
+                plan: 'professional',
+                avatar: email[0].toUpperCase()
+            };
+            
+            // Store in localStorage (in production, use secure session management)
+            localStorage.setItem('tenvoraUser', JSON.stringify(currentUser));
+            
+            showDashboard();
+            closeAuthModal();
+            showNotification(currentLanguage === 'ar' ? 'تم تسجيل الدخول بنجاح! 🎉' : 'Login successful! 🎉', 'success');
+        }
+
+        function handleSignup(event) {
+            event.preventDefault();
+            const name = document.getElementById('signupName').value;
+            const email = document.getElementById('signupEmail').value;
+            const password = document.getElementById('signupPassword').value;
+            const plan = document.getElementById('selectedPlan').value;
+            
+            // Validate payment for paid plans
+            if (plan !== 'starter' && !uploadedReceipt) {
+                showNotification(currentLanguage === 'ar' ? '⚠️ يرجى رفع إيصال الدفع' : '⚠️ Please upload payment receipt', 'warning');
+                return;
+            }
+            
+            // Create user object
+            currentUser = {
+                name: name,
+                email: email,
+                plan: plan,
+                avatar: name[0].toUpperCase(),
+                paymentReceipt: uploadedReceipt,
+                status: plan === 'starter' ? 'active' : 'pending',
+                createdAt: new Date().toISOString()
+            };
+            
+            // In production, this would send data to your backend
+            localStorage.setItem('tenvoraUser', JSON.stringify(currentUser));
+            
+            if (plan === 'starter') {
+                showDashboard();
+                closeAuthModal();
+                showNotification(currentLanguage === 'ar' ? 'مرحباً بك في Tenvora Agent! 🚀' : 'Welcome to Tenvora Agent! 🚀', 'success');
+            } else {
+                closeAuthModal();
+                showNotification(
+                    currentLanguage === 'ar' 
+                        ? 'تم إرسال طلبك! سيتم مراجعة الدفع خلال 24 ساعة ⏰' 
+                        : 'Request submitted! Payment will be reviewed within 24 hours ⏰', 
+                    'success'
+                );
+            }
+        }
+
+        function handlePlanSelection() {
+            const plan = document.getElementById('selectedPlan').value;
+            const paymentArea = document.getElementById('paymentUploadArea');
+            
+            if (plan === 'starter') {
+                paymentArea.style.display = 'none';
+            } else {
+                paymentArea.style.display = 'block';
+            }
+        }
+
+        function handleReceiptUpload(event) {
+            const file = event.target.files[0];
+            if (file) {
+                // In production, upload to cloud storage
+                const reader = new FileReader();
+                reader.onload = function(e) {
+                    uploadedReceipt = e.target.result;
+                    document.getElementById('uploadText').innerHTML = `✓ ${file.name}`;
+                    showNotification(currentLanguage === 'ar' ? 'تم رفع الإيصال بنجاح ✓' : 'Receipt uploaded successfully ✓', 'success');
+                };
+                reader.readAsDataURL(file);
+            }
+        }
+
+        function logout() {
+            localStorage.removeItem('tenvoraUser');
+            currentUser = null;
+            document.getElementById('landingPage').style.display = 'block';
+            document.getElementById('dashboard').classList.remove('active');
+            showNotification(currentLanguage === 'ar' ? 'تم تسجيل الخروج بنجاح' : 'Logged out successfully', 'success');
+        }
+
+        function selectPlan(plan) {
+            openAuthModal('signup');
+            setTimeout(() => {
+                document.getElementById('selectedPlan').value = plan;
+                handlePlanSelection();
+            }, 100);
+        }
+
+        // ==================== DASHBOARD ====================
+        function showDashboard() {
+            document.getElementById('landingPage').style.display = 'none';
+            document.getElementById('dashboard').classList.add('active');
+            
+            // Update user info
+            document.getElementById('userName').textContent = currentUser.name;
+            document.getElementById('userAvatar').textContent = currentUser.avatar;
+            
+            const planNames = {
+                starter: currentLanguage === 'ar' ? 'الباقة المجانية' : 'Starter Plan',
+                professional: currentLanguage === 'ar' ? 'الباقة الاحترافية' : 'Professional Plan',
+                enterprise: currentLanguage === 'ar' ? 'باقة الأعمال' : 'Enterprise Plan'
+            };
+            document.getElementById('userPlan').textContent = planNames[currentUser.plan];
+            
+            // Generate marketing plans
+            generateMarketingPlans();
+            
+            // Load analytics (simulated)
+            loadAnalytics();
+        }
+
+        function loadAnalytics() {
+            // Simulate loading analytics
+            setTimeout(() => {
+                document.getElementById('totalViews').textContent = '12,458';
+                document.getElementById('totalFollowers').textContent = '3,247';
+                document.getElementById('engagementRate').textContent = '4.7%';
+            }, 500);
+        }
+
+        function generateMarketingPlans() {
+            const plans = [
+                {
+                    title: currentLanguage === 'ar' ? 'استراتيجية المحتوى التفاعلي' : 'Interactive Content Strategy',
+                    description: currentLanguage === 'ar' 
+                        ? 'إنشاء محتوى تفاعلي يشجع المتابعين على المشاركة من خلال استطلاعات الرأي، الأسئلة والأجوبة، والتحديات'
+                        : 'Create interactive content that encourages followers to participate through polls, Q&As, and challenges',
+                    type: 'free',
+                    steps: [
+                        currentLanguage === 'ar' ? 'نشر استطلاع رأي يومي في القصص' : 'Post daily poll in stories',
+                        currentLanguage === 'ar' ? 'إنشاء جلسة أسئلة وأجوبة أسبوعية' : 'Create weekly Q&A session',
+                        currentLanguage === 'ar' ? 'إطلاق تحدي شهري للمتابعين' : 'Launch monthly challenge for followers'
+                    ]
+                },
+                {
+                    title: currentLanguage === 'ar' ? 'التسويق بالمؤثرين الصغار' : 'Micro-Influencer Marketing',
+                    description: currentLanguage === 'ar'
+                        ? 'التعاون مع مؤثرين صغار في مجالك للوصول لجمهور جديد ومستهدف بتكلفة منخفضة'
+                        : 'Collaborate with micro-influencers in your niche to reach new targeted audience at low cost',
+                    type: 'free',
+                    steps: [
+                        currentLanguage === 'ar' ? 'البحث عن 10 مؤثرين صغار مناسبين' : 'Find 10 suitable micro-influencers',
+                        currentLanguage === 'ar' ? 'التواصل معهم لعرض تعاون متبادل' : 'Contact them for mutual collaboration',
+                        currentLanguage === 'ar' ? 'إنشاء محتوى مشترك وترويج متبادل' : 'Create joint content and cross-promotion'
+                    ]
+                },
+                {
+                    title: currentLanguage === 'ar' ? 'استراتيجية الهاشتاج الذكية' : 'Smart Hashtag Strategy',
+                    description: currentLanguage === 'ar'
+                        ? 'استخدام مزيج استراتيجي من الهاشتاجات الشائعة والمتخصصة لزيادة الوصول العضوي'
+                        : 'Use strategic mix of trending and niche hashtags to increase organic reach',
+                    type: 'free',
+                    steps: [
+                        currentLanguage === 'ar' ? 'تحليل أفضل الهاشتاجات في مجالك' : 'Analyze top hashtags in your niche',
+                        currentLanguage === 'ar' ? 'إنشاء 5 مجموعات هاشتاج متخصصة' : 'Create 5 specialized hashtag groups',
+                        currentLanguage === 'ar' ? 'تتبع أداء كل مجموعة وتحسينها' : 'Track and optimize each group performance'
+                    ]
+                },
+                {
+                    title: currentLanguage === 'ar' ? 'برنامج الولاء للمتابعين' : 'Follower Loyalty Program',
+                    description: currentLanguage === 'ar'
+                        ? 'إنشاء برنامج مكافآت للمتابعين المخلصين يشجع على التفاعل المستمر والإحالات'
+                        : 'Create rewards program for loyal followers that encourages continuous engagement and referrals',
+                    type: 'free',
+                    steps: [
+                        currentLanguage === 'ar' ? 'تحديد معايير المكافآت (تعليقات، مشاركات)' : 'Define reward criteria (comments, shares)',
+                        currentLanguage === 'ar' ? 'إنشاء شارات أو ألقاب للأعضاء النشطين' : 'Create badges or titles for active members',
+                        currentLanguage === 'ar' ? 'تقديم محتوى حصري للمتابعين المميزين' : 'Offer exclusive content to top followers'
+                    ]
+                },
+                {
+                    title: currentLanguage === 'ar' ? 'التسويق بالمحتوى القصصي' : 'Storytelling Marketing',
+                    description: currentLanguage === 'ar'
+                        ? 'استخدام القصص المؤثرة لبناء اتصال عاطفي مع الجمهور وزيادة الولاء للعلامة التجارية'
+                        : 'Use impactful stories to build emotional connection with audience and increase brand loyalty',
+                    type: 'free',
+                    steps: [
+                        currentLanguage === 'ar' ? 'مشاركة قصة تأسيس القناة وأهدافها' : 'Share channel founding story and goals',
+                        currentLanguage === 'ar' ? 'نشر قصص نجاح المتابعين والعملاء' : 'Post follower and customer success stories',
+                        currentLanguage === 'ar' ? 'إنشاء سلسلة محتوى قصصي أسبوعية' : 'Create weekly storytelling content series'
+                    ]
+                }
+            ];
+
+            const plansList = document.getElementById('marketingPlansList');
+            plansList.innerHTML = plans.map((plan, index) => `
+                <div class="plan-item glass">
+                    <div class="plan-header">
+                        <div class="plan-number">${index + 1}</div>
+                        <h4>${plan.title}</h4>
+                        <span class="plan-type ${plan.type}">${plan.type === 'free' ? (currentLanguage === 'ar' ? 'مجاني' : 'Free') : (currentLanguage === 'ar' ? 'مدفوع' : 'Premium')}</span>
+                    </div>
+                    <p class="plan-description">${plan.description}</p>
+                    <ul class="plan-steps">
+                        ${plan.steps.map(step => `<li>${step}</li>`).join('')}
+                    </ul>
+                    <button class="execute-plan-btn" onclick="executePlan(${index})">
+                        <i class="fas fa-rocket"></i> ${currentLanguage === 'ar' ? 'تنفيذ الخطة' : 'Execute Plan'}
+                    </button>
+                </div>
+            `).join('');
+        }
+
+        function executePlan(planIndex) {
+            showNotification(
+                currentLanguage === 'ar' 
+                    ? 'سيتم تنفيذ الخطة تلقائياً خلال الساعات القادمة! 🚀' 
+                    : 'Plan will be executed automatically in the coming hours! 🚀',
+                'success'
+            );
+        }
+
+        // ==================== PLATFORM CONNECTION ====================
+        function connectPlatform(platform) {
+            // In production, this would initiate OAuth flow
+            const platformNames = {
+                instagram: 'Instagram',
+                youtube: 'YouTube',
+                tiktok: 'TikTok'
+            };
+            
+            // Simulate connection
+            connectedPlatforms[platform] = true;
+            
+            // Update UI
+            const statusEl = document.getElementById(`${platform}Status`);
+            const btnEl = document.getElementById(`${platform}Btn`);
+            
+            statusEl.textContent = currentLanguage === 'ar' ? 'متصل' : 'Connected';
+            statusEl.className = 'connection-status connected';
+            btnEl.textContent = currentLanguage === 'ar' ? 'قطع الاتصال' : 'Disconnect';
+            btnEl.classList.add('connected');
+            
+            showNotification(
+                currentLanguage === 'ar' 
+                    ? `تم ربط حساب ${platformNames[platform]} بنجاح! ✓` 
+                    : `${platformNames[platform]} account connected successfully! ✓`,
+                'success'
+            );
+            
+            // Update analytics
+            loadAnalytics();
+        }
+
+        // ==================== VIDEO GENERATION ====================
+        function generateVideo(event) {
+            event.preventDefault();
+            const btn = event.target.querySelector('button[type="submit"]');
+            const originalText = btn.innerHTML;
+            
+            // Show loading state
+            btn.disabled = true;
+            btn.innerHTML = '<span class="loading"></span> ' + (currentLanguage === 'ar' ? 'جاري الإنشاء...' : 'Generating...');
+            
+            // Simulate video generation (in production, call AI API)
+            setTimeout(() => {
+                btn.disabled = false;
+                btn.innerHTML = originalText;
+                showNotification(
+                    currentLanguage === 'ar' 
+                        ? 'تم إنشاء الفيديو بنجاح! 🎬 جاري النشر على القناة المحددة...' 
+                        : 'Video generated successfully! 🎬 Publishing to selected channel...',
+                    'success'
+                );
+            }, 3000);
+        }
+
+        // ==================== AI CHAT ASSISTANT ====================
+        function toggleChat() {
+            const chatWindow = document.querySelector('.chat-window');
+            chatWindow.classList.toggle('active');
+        }
+
+        function handleChatKeypress(event) {
+            if (event.key === 'Enter') {
+                sendMessage();
+            }
+        }
+
+        function sendMessage() {
+            const input = document.getElementById('chatInput');
+            const message = input.value.trim();
+            
+            if (!message) return;
+            
+            // Add user message
+            addChatMessage(message, 'user');
+            input.value = '';
+            
+            // Simulate AI response
+            setTimeout(() => {
+                const response = generateAIResponse(message);
+                addChatMessage(response, 'ai');
+            }, 1000);
+        }
+
+        function addChatMessage(text, sender) {
+            const messagesContainer = document.getElementById('chatMessages');
+            const messageDiv = document.createElement('div');
+            messageDiv.className = `message ${sender}`;
+            
+            const now = new Date();
+            const time = now.toLocaleTimeString(currentLanguage === 'ar' ? 'ar-EG' : 'en-US', {
+                hour: '2-digit',
+                minute: '2-digit'
+            });
+            
+            messageDiv.innerHTML = `
+                <div class="message-avatar">${sender === 'user' ? currentUser.avatar : '🤖'}</div>
+                <div>
+                    <div class="message-content">${text}</div>
+                    <div class="message-time">${time}</div>
+                </div>
+            `;
+            
+            messagesContainer.appendChild(messageDiv);
+            messagesContainer.scrollTop = messagesContainer.scrollHeight;
+        }
+
+        function generateAIResponse(userMessage) {
+            const lowerMessage = userMessage.toLowerCase();
+            
+            // Smart contextual responses
+            if (lowerMessage.includes('تسجيل دخول') || lowerMessage.includes('login')) {
+                return currentLanguage === 'ar'
+                    ? 'بالتأكيد! 😊 يمكنك تسجيل الدخول من خلال الزر في الأعلى، أو اضغط هنا لفتح نافذة تسجيل الدخول مباشرة.'
+                    : 'Of course! 😊 You can login through the button at the top, or click here to open login window directly.';
+            }
+            
+            if (lowerMessage.includes('ربط') || lowerMessage.includes('connect') || lowerMessage.includes('instagram') || lowerMessage.includes('youtube')) {
+                return currentLanguage === 'ar'
+                    ? 'رائع! 🎯 لربط حساباتك على وسائل التواصل، توجه إلى قسم "ربط القنوات" في لوحة التحكم. يمكنني مساعدتك في ربط Instagram أو YouTube أو TikTok. أي منصة تريد ربطها؟'
+                    : 'Great! 🎯 To connect your social media accounts, go to "Connect Channels" section in dashboard. I can help you connect Instagram, YouTube, or TikTok. Which platform would you like to connect?';
+            }
+            
+            if (lowerMessage.includes('فيديو') || lowerMessage.includes('video')) {
+                return currentLanguage === 'ar'
+                    ? 'ممتاز! 🎬 يمكنك إنشاء فيديوهات احترافية بالذكاء الاصطناعي من قسم "إنشاء فيديو" في لوحة التحكم. فقط اكتب النص والسيناريو وسأقوم بإنشاء فيديو احترافي مع تعليق صوتي واقعي. هل تريد البدء الآن؟'
+                    : 'Excellent! 🎬 You can create professional AI videos from "Video Creator" section in dashboard. Just write the text and script and I will create a professional video with realistic voiceover. Want to start now?';
+            }
+            
+            if (lowerMessage.includes('تسويق') || lowerMessage.includes('marketing') || lowerMessage.includes('خطة')) {
+                return currentLanguage === 'ar'
+                    ? 'عظيم! 📊 لديك 5 خطط تسويقية مجانية مصممة خصيصاً لقناتك بناءً على تحليل محتواك. يمكنك الاطلاع عليها في قسم "خطط التسويق الموصى بها". هل تريد مني شرح أي خطة بالتفصيل؟'
+                    : 'Great! 📊 You have 5 free marketing plans designed specifically for your channel based on content analysis. You can view them in "Recommended Marketing Plans" section. Would you like me to explain any plan in detail?';
+            }
+            
+            if (lowerMessage.includes('بريد') || lowerMessage.includes('gmail') || lowerMessage.includes('email')) {
+                return currentLanguage === 'ar'
+                    ? 'بالطبع! 📧 يمكنني مساعدتك في إدارة بريدك الإلكتروني. مثلاً، يمكنني إعداد رد تلقائي لرسائل Gmail. فقط قل لي ماذا تريد أن يكون نص الرد التلقائي وسأقوم بإعداده لك.'
+                    : 'Of course! 📧 I can help you manage your email. For example, I can set up automatic reply for Gmail messages. Just tell me what you want the automatic reply text to be and I will set it up for you.';
+            }
+            
+            if (lowerMessage.includes('سعر') || lowerMessage.includes('price') || lowerMessage.includes('باقة') || lowerMessage.includes('اشتراك')) {
+                return currentLanguage === 'ar'
+                    ? 'لدينا 3 باقات: 💎\n\n🆓 المجانية (0 جنيه): قناة واحدة + 5 خطط تسويقية\n\n⭐ الاحترافية (299 جنيه/شهر): 5 قنوات + فيديوهات + تحليلات متقدمة\n\n🚀 الأعمال (799 جنيه/شهر): قنوات غير محدودة + كل المميزات\n\nأي باقة تناسبك؟'
+                    : 'We have 3 plans: 💎\n\n🆓 Free (0 EGP): 1 channel + 5 marketing plans\n\n⭐ Professional (299 EGP/month): 5 channels + videos + advanced analytics\n\n🚀 Enterprise (799 EGP/month): unlimited channels + all features\n\nWhich plan suits you?';
+            }
+            
+            if (lowerMessage.includes('شكر') || lowerMessage.includes('thank')) {
+                return currentLanguage === 'ar'
+                    ? 'العفو! 🌟 أنا هنا دائماً لمساعدتك. لا تتردد في سؤالي عن أي شيء!'
+                    : 'You are welcome! 🌟 I am always here to help you. Do not hesitate to ask me anything!';
+            }
+            
+            if (lowerMessage.includes('مساعدة') || lowerMessage.includes('help')) {
+                return currentLanguage === 'ar'
+                    ? 'يسعدني مساعدتك! 🤝 يمكنني:\n\n✅ شرح كيفية استخدام المنصة\n✅ مساعدتك في ربط قنواتك\n✅ إنشاء خطط تسويقية\n✅ إنشاء فيديوهات احترافية\n✅ تحليل أداء قنواتك\n✅ إدارة بريدك الإلكتروني\n\nماذا تحتاج تحديداً؟'
+                    : 'Happy to help! 🤝 I can:\n\n✅ Explain how to use the platform\n✅ Help you connect your channels\n✅ Create marketing plans\n✅ Create professional videos\n✅ Analyze your channels performance\n✅ Manage your email\n\nWhat do you need specifically?';
+            }
+            
+            // Default intelligent response
+            return currentLanguage === 'ar'
+                ? 'أنا هنا لمساعدتك! 😊 يمكنني مساعدتك في ربط قنواتك، إنشاء خطط تسويقية، إنشاء فيديوهات، أو أي شيء تحتاجه في Tenvora Agent. هل يمكنك توضيح ما تحتاج إليه بشكل أكثر تحديداً؟'
+                : 'I am here to help! 😊 I can help you connect your channels, create marketing plans, create videos, or anything you need in Tenvora Agent. Can you clarify what you need more specifically?';
+        }
+
+        // ==================== INITIALIZATION ====================
+        window.addEventListener('DOMContentLoaded', () => {
+            // Check if user is logged in
+            const savedUser = localStorage.getItem('tenvoraUser');
+            if (savedUser) {
+                currentUser = JSON.parse(savedUser);
+                if (currentUser.status === 'active') {
+                    showDashboard();
+                }
+            }
+            
+            // Close modals on outside click
+            window.addEventListener('click', (e) => {
+                const authModal = document.getElementById('authModal');
+                if (e.target === authModal) {
+                    closeAuthModal();
+                }
+            });
+        });
+    </script>
+</body>
+</html>
